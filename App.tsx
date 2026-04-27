@@ -1,0 +1,26 @@
+import { StatusBar } from 'expo-status-bar';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { UserLocalProvider } from './src/context/UserLocalContext';
+import { AppNavigator } from './src/navigation/AppNavigator';
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+    },
+  },
+});
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
+        <UserLocalProvider>
+          <AppNavigator />
+          <StatusBar style="dark" />
+        </UserLocalProvider>
+      </QueryClientProvider>
+    </SafeAreaProvider>
+  );
+}
