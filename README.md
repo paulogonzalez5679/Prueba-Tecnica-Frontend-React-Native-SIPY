@@ -1,1 +1,1 @@
-# Prueba-T-cnica-Frontend-React-Native-SIPY
+# Prueba-Tecnica-Frontend-React-Native-SIPY
