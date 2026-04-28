@@ -1,6 +1,6 @@
 import { Image, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors } from '../theme/colors';
+import { colors } from '../../theme/colors';
 
 type Props = {
   uri?: string;

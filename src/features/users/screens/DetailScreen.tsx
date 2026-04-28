@@ -12,10 +12,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { useUsersQuery } from '../hooks/useUsersQuery';
-import { useUserLocal } from '../context/UserLocalContext';
-import type { RootStackParamList } from '../navigation/types';
-import { colors } from '../theme/colors';
-import { PrimaryButton, OutlineButton } from '../components/Buttons';
+import { useUserLocal } from '../hooks/useUserLocal';
+import type { RootStackParamList } from '../../../navigation/types';
+import { colors } from '../../../theme/colors';
+import { PrimaryButton, OutlineButton } from '../../../shared/components/Buttons';
 
 const MIN_PHONE_LEN = 8;
 

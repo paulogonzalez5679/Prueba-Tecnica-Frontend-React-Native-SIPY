@@ -4,25 +4,25 @@ import {
   Text,
   StyleSheet,
   FlatList,
-  RefreshControl,
   TextInput,
   ActivityIndicator,
   Pressable,
 } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { useUsersQuery } from '../hooks/useUsersQuery';
-import { useUserLocal } from '../context/UserLocalContext';
-import type { UserListItem } from '../types/user';
-import type { RootStackParamList } from '../navigation/types';
-import { colors } from '../theme/colors';
+import { useUserLocal } from '../hooks/useUserLocal';
+import type { UserListItem } from '../types/user.types';
+import type { RootStackParamList } from '../../../navigation/types';
+import { colors } from '../../../theme/colors';
 import { UserManagementTable } from '../components/UserManagementTable';
 import { FavoriteMiniCard } from '../components/FavoriteMiniCard';
 import { UserCard } from '../components/UserCard';
-import { PrimaryButton, OutlineButton } from '../components/Buttons';
-import { AppCheckbox } from '../components/AppCheckbox';
+import { PrimaryButton, OutlineButton } from '../../../shared/components/Buttons';
+import { AppCheckbox } from '../../../shared/components/AppCheckbox';
 
 type Nav = NativeStackNavigationProp<RootStackParamList, 'Home'>;
 
@@ -189,6 +189,7 @@ export function HomeScreen() {
               renderItem={renderFavorite}
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={styles.favListContent}
+              windowSize={3}
             />
           )}
         </View>
@@ -258,10 +259,11 @@ export function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <FlatList
+      <FlashList
         data={orderedUsers}
         keyExtractor={(u) => u.id}
         renderItem={renderUser}
+        extraData={{ selectedIds, favorites }}
         nestedScrollEnabled
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={listHeader}
@@ -274,13 +276,8 @@ export function HomeScreen() {
             </Text>
           </View>
         }
-        refreshControl={
-          <RefreshControl
-            refreshing={isFetching && !isLoading}
-            onRefresh={() => refetch()}
-            tintColor={colors.primary}
-          />
-        }
+        onRefresh={() => refetch()}
+        refreshing={isFetching && !isLoading}
         contentContainerStyle={styles.listContent}
         ListFooterComponent={
           <View style={styles.pagination}>

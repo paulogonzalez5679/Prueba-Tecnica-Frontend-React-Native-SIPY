@@ -1,8 +1,8 @@
 import { View, Text, StyleSheet, FlatList } from 'react-native';
-import type { UserListItem } from '../types/user';
-import { colors } from '../theme/colors';
-import { Avatar } from './Avatar';
-import { PrimaryButton, OutlineButton } from './Buttons';
+import type { UserListItem } from '../types/user.types';
+import { colors } from '../../../theme/colors';
+import { Avatar } from '../../../shared/components/Avatar';
+import { PrimaryButton, OutlineButton } from '../../../shared/components/Buttons';
 
 type Props = {
   users: UserListItem[];
@@ -67,11 +67,6 @@ export function UserManagementTable({ users, onDetail }: Props) {
               {item.firstName} {item.lastName}
             </Text>
             <View style={styles.colAcciones}>
-              <OutlineButton
-                label="Detalle"
-                compact
-                onPress={() => onDetail(item.id)}
-              />
               <PrimaryButton
                 label="Detalle"
                 compact
@@ -83,6 +78,8 @@ export function UserManagementTable({ users, onDetail }: Props) {
         style={styles.list}
         nestedScrollEnabled
         scrollEnabled={users.length > 4}
+        removeClippedSubviews
+        windowSize={5}
       />
     </View>
   );

@@ -1,15 +1,16 @@
+import { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Avatar } from './Avatar';
-import { OutlineButton } from './Buttons';
-import type { UserListItem } from '../types/user';
-import { colors } from '../theme/colors';
+import { Avatar } from '../../../shared/components/Avatar';
+import { OutlineButton } from '../../../shared/components/Buttons';
+import type { UserListItem } from '../types/user.types';
+import { colors } from '../../../theme/colors';
 
 type Props = {
   user: UserListItem;
   onOpenDetail: () => void;
 };
 
-export function FavoriteMiniCard({ user, onOpenDetail }: Props) {
+function FavoriteMiniCardInner({ user, onOpenDetail }: Props) {
   return (
     <View style={styles.card}>
       <Avatar uri={user.picture} size={56} />
@@ -24,6 +25,8 @@ export function FavoriteMiniCard({ user, onOpenDetail }: Props) {
     </View>
   );
 }
+
+export const FavoriteMiniCard = memo(FavoriteMiniCardInner);
 
 const styles = StyleSheet.create({
   card: {

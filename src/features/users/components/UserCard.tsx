@@ -1,11 +1,12 @@
+import { memo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Avatar } from './Avatar';
-import { OutlineButton } from './Buttons';
-import { AppCheckbox } from './AppCheckbox';
-import type { UserListItem } from '../types/user';
-import { colors } from '../theme/colors';
-import { selectionRowMeta } from '../context/UserLocalContext';
+import { Avatar } from '../../../shared/components/Avatar';
+import { OutlineButton } from '../../../shared/components/Buttons';
+import { AppCheckbox } from '../../../shared/components/AppCheckbox';
+import type { UserListItem } from '../types/user.types';
+import { colors } from '../../../theme/colors';
+import { selectionRowMeta } from '../lib/selection';
 
 type Props = {
   user: UserListItem;
@@ -18,7 +19,7 @@ type Props = {
   onDetail: () => void;
 };
 
-export function UserCard({
+function UserCardInner({
   user,
   index,
   orderedUsers,
@@ -78,6 +79,8 @@ export function UserCard({
     </View>
   );
 }
+
+export const UserCard = memo(UserCardInner);
 
 const styles = StyleSheet.create({
   card: {
